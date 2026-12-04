@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#spot)"/>
+  <rect x="0" y="0" width="800" height="6" fill="#f43f5e"/>
+  <line x1="80" y1="292" x2="720" y2="292" stroke="#f43f5e" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(172, 134)">
+    <path d="M28,124 L86,98 L142,58 C160,46 186,44 218,44 L286,44 C314,44 336,56 358,82 L416,96 C430,100 438,110 438,124 L438,144 L22,144 L22,132 C22,127 24,125 28,124 Z" fill="url(#carFill)" stroke="#fb7185" stroke-opacity="0.55" stroke-width="2.5"/>
+    <circle cx="110" cy="144" r="30" fill="#0f172a" stroke="#fb7185" stroke-width="5"/>
+    <circle cx="110" cy="144" r="11" fill="#475569"/>
+    <circle cx="342" cy="144" r="30" fill="#0f172a" stroke="#fb7185" stroke-width="5"/>
+    <circle cx="342" cy="144" r="11" fill="#475569"/>
+  </g>
+  <rect x="36" y="32" rx="12" ry="12" width="142" height="28" fill="#f43f5e" fill-opacity="0.2" stroke="#fb7185" stroke-opacity="0.5"/>
+  <text x="107" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#fb7185" letter-spacing="1">GT / SPORT</text>
+  <text x="764" y="51" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1">GT / SPORT</text>
+  <text x="38" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">Mercedes-Benz</text>
+  <text x="38" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#cbd5e1">AMG A 45 S 4MATIC+</text>
+  <text x="764" y="402" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748b">OTOKIYAS KKTC SHOWROOM</text>
+</svg>

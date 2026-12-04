@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="carFill" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#spot)"/>
+  <rect x="0" y="0" width="800" height="6" fill="#10b981"/>
+  <line x1="80" y1="292" x2="720" y2="292" stroke="#10b981" stroke-opacity="0.35" stroke-width="2"/>
+  <g transform="translate(172, 134)">
+    <path d="M36,112 L52,58 C60,42 78,34 106,34 L274,34 C306,34 328,46 348,74 L400,84 C418,89 426,102 426,120 L426,142 L26,142 L26,122 C26,116 30,113 36,112 Z" fill="url(#carFill)" stroke="#34d399" stroke-opacity="0.55" stroke-width="2.5"/>
+    <circle cx="110" cy="144" r="30" fill="#0f172a" stroke="#34d399" stroke-width="5"/>
+    <circle cx="110" cy="144" r="11" fill="#475569"/>
+    <circle cx="342" cy="144" r="30" fill="#0f172a" stroke="#34d399" stroke-width="5"/>
+    <circle cx="342" cy="144" r="11" fill="#475569"/>
+  </g>
+  <rect x="36" y="32" rx="12" ry="12" width="142" height="28" fill="#10b981" fill-opacity="0.2" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="107" y="51" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="800" fill="#34d399" letter-spacing="1">SUV / CROSSOVER</text>
+  <text x="764" y="51" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#94a3b8" letter-spacing="1">HYBRID</text>
+  <text x="38" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="800" fill="#f8fafc">Ford</text>
+  <text x="38" y="402" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="500" fill="#cbd5e1">Puma 1.0 EcoBoost Hybrid</text>
+  <text x="764" y="402" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#64748b">OTOKIYAS KKTC SHOWROOM</text>
+</svg>

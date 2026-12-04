@@ -1,0 +1,477 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- v22 Modern 2 Sütunlu Showroom Hero & Hızlı Kıyaslama Stüdyosu -->
+<section class="hero-v22">
+    <div class="hero-v22-glow hero-v22-glow-1" aria-hidden="true"></div>
+    <div class="hero-v22-glow hero-v22-glow-2" aria-hidden="true"></div>
+
+    <div class="hero-v22-grid">
+        <!-- Sol Sütun: Başlık, Değer Önerisi, Güven İstatistikleri ve Hızlı Aksiyonlar -->
+        <div class="hero-v22-left">
+            <span class="hero-v22-pill">
+                <span class="pill-dot"></span>
+                KKTC Doğrulanmış Araç Karşılaştırma Platformu
+            </span>
+            <h1 class="hero-v22-title">
+                Doğru Arabayı <span class="title-gradient">Gerçek Verilerle</span> Kıyasla.
+            </h1>
+            <p class="hero-v22-desc">
+                Motor gücü, yakıt tüketimi, KKTC piyasa bütçesi ve kasa bazlı <strong>gerçek kronik arıza kayıtlarıyla</strong> karmaşadan uzak, net karar ver.
+            </p>
+
+            <!-- Hızlı Aksiyon Butonları -->
+            <div class="hero-v22-cta">
+                <button type="button" id="hero-open-wizard-btn" class="btn btn-ai">
+                    ✦ 3 Soruda Bana Uygun Arabayı Bul
+                </button>
+                <button type="button" id="hero-open-brands-btn" class="btn btn-secondary">
+                    Markalara Göz At &rarr;
+                </button>
+            </div>
+
+            <!-- Canlı Katalog Özet İstatistikleri -->
+            <div class="hero-v22-stats">
+                <div class="hero-stat-item">
+                    <strong>21</strong>
+                    <span>Popüler Marka</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <strong>95+</strong>
+                    <span>Model &amp; Versiyon</span>
+                </div>
+                <div class="hero-stat-divider"></div>
+                <div class="hero-stat-item">
+                    <strong>%100</strong>
+                    <span>Kasa Bazlı Kronik</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ Sütun: Cam Efektli Hızlı Kıyaslama Stüdyosu -->
+        <div class="hero-v22-studio">
+            <div class="studio-box-head">
+                <span class="studio-box-tag">HIZLI KIYASLAMA</span>
+                <h2>İki Aracı Anında Yan Yana Koy</h2>
+            </div>
+
+            <div class="studio-select-stack">
+                <div class="studio-select-wrap">
+                    <label for="quick-car-1">1. Araç</label>
+                    <select id="quick-car-1" class="input-field" aria-label="1. Araç Seçimi">
+                        <option value="">1. Aracı seçin...</option>
+                    </select>
+                </div>
+
+                <div class="studio-vs-row" aria-hidden="true">
+                    <span class="studio-vs-line"></span>
+                    <span class="vs-pill">VS</span>
+                    <span class="studio-vs-line"></span>
+                </div>
+
+                <div class="studio-select-wrap">
+                    <label for="quick-car-2">2. Araç</label>
+                    <select id="quick-car-2" class="input-field" aria-label="2. Araç Seçimi">
+                        <option value="">2. Aracı seçin...</option>
+                    </select>
+                </div>
+
+                <button id="quick-compare-btn" class="btn btn-primary studio-compare-btn" type="button">
+                    Karşılaştırmayı Başlat
+                </button>
+            </div>
+
+            <!-- Tek Tıkla Popüler KKTC Düelloları -->
+            <div class="duels-bar">
+                <span class="duels-label">Popüler KKTC Düelloları:</span>
+                <div id="quick-duels-list" class="duels-list"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cam Efektli Gezinme Sekmeleri & Anlık Arama Çubuğu -->
+<section class="mode-nav-bar mode-nav-v22">
+    <div class="mode-tabs" role="tablist" aria-label="Görünüm Modları">
+        <button type="button" class="mode-tab is-active" data-mode="discover" role="tab">
+            Keşfet
+        </button>
+        <button type="button" class="mode-tab" data-mode="brands" role="tab">
+            Markalar
+        </button>
+        <button type="button" class="mode-tab" data-mode="wizard" role="tab">
+            ✦ Sihirbaz
+        </button>
+        <button type="button" class="mode-tab" data-mode="garage" role="tab">
+            ♥ Garajım (<span id="garage-count-badge">0</span>)
+        </button>
+    </div>
+
+    <div class="search-box mode-search">
+        <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+            type="text"
+            id="global-search-input"
+            class="input-field search-field"
+            placeholder="Marka veya model ara (örn: Swift, Golf, 320i)..."
+            aria-label="Araç Ara"
+        >
+        <button type="button" id="clear-search-btn" class="search-clear-btn hidden" aria-label="Aramayı Temizle">&times;</button>
+    </div>
+</section>
+
+<!-- ANLIK ARAMA SONUÇLARI (Arama yazılınca diğer sekmelerin yerine temiz şekilde açılır) -->
+<section id="view-search" class="view-panel hidden">
+    <div class="section-head">
+        <h2 id="search-results-title">Arama Sonuçları</h2>
+        <span id="search-results-count" class="count-pill">0 Model</span>
+    </div>
+    <div id="search-results-grid" class="catalog-grid"></div>
+</section>
+
+<!-- SEKME 1: KEŞFET (Netflix Tarzı Yatay Koleksiyon Şeritleri) -->
+<section id="view-discover" class="view-panel">
+    <div id="collections-container" class="collections-stack">
+        <p class="muted-hint">Koleksiyonlar yükleniyor...</p>
+    </div>
+</section>
+
+<!-- SEKME 2: MARKALARA GÖRE (Aşamalı Marka -> Model -> Yıl Akışı) -->
+<section id="view-brands" class="view-panel hidden">
+    <!-- 2A: Marka Kartları Izgarası -->
+    <div id="brands-home">
+        <div class="section-head">
+            <h2>Bir Marka Seçin</h2>
+            <span id="brands-total-pill" class="count-pill">12 Marka</span>
+        </div>
+        <div id="brands-grid" class="brands-grid"></div>
+    </div>
+
+    <!-- 2B: Seçilen Markanın Modelleri -->
+    <div id="brand-models-stage" class="hidden">
+        <div class="stage-header">
+            <button id="back-to-brands-btn" class="btn btn-secondary btn-sm" type="button">&larr; Tüm Markalar</button>
+            <div class="stage-title-group">
+                <h2 id="selected-brand-title">Marka</h2>
+                <span id="selected-brand-count" class="count-pill">0 Model</span>
+            </div>
+        </div>
+
+        <!-- Seçilen marka içinde Normal / Hybrid / GT süzgeci -->
+        <div id="brand-trim-pills" class="trim-pills" style="margin-bottom: 16px;">
+            <button type="button" class="trim-pill is-active" data-trim="">Tümü</button>
+            <button type="button" class="trim-pill" data-trim="Normal">Normal</button>
+            <button type="button" class="trim-pill" data-trim="Hybrid">Hybrid</button>
+            <button type="button" class="trim-pill" data-trim="GT / Sport">GT / Sport</button>
+        </div>
+
+        <div id="brand-models-grid" class="catalog-grid"></div>
+    </div>
+</section>
+
+<!-- SEKME 3: BANA UYGUN ARABAYI BUL (3 Adımlı Akıllı Sihirbaz) -->
+<section id="view-wizard" class="view-panel hidden">
+    <div class="wizard-card">
+        <div class="wizard-head">
+            <h2>3 Soruda Sana En Uygun Arabayı Bul</h2>
+            <p class="subtitle">Yüzlerce araç arasında kaybolma; tercihlerini seç, en uyumlu 6 modeli anında listeleyelim.</p>
+        </div>
+
+        <div class="wizard-steps-grid">
+            <!-- Soru 1: Bütçe -->
+            <div class="wizard-step">
+                <span class="wizard-step-label">1. Bütçen Ne Kadar? (KKTC)</span>
+                <div class="wizard-options" data-group="budget">
+                    <button type="button" class="wiz-opt" data-val="under_10k">£10.000 Altı</button>
+                    <button type="button" class="wiz-opt is-active" data-val="10k_18k">£10.000 – £18.000</button>
+                    <button type="button" class="wiz-opt" data-val="18k_30k">£18.000 – £30.000</button>
+                    <button type="button" class="wiz-opt" data-val="over_30k">£30.000 Üzeri</button>
+                </div>
+            </div>
+
+            <!-- Soru 2: Kullanım Tarzı -->
+            <div class="wizard-step">
+                <span class="wizard-step-label">2. Nasıl Bir Araç Arıyorsun?</span>
+                <div class="wizard-options" data-group="style">
+                    <button type="button" class="wiz-opt is-active" data-val="city">Şehir İçi Ekonomik</button>
+                    <button type="button" class="wiz-opt" data-val="hybrid">Az Yakan Hibrit</button>
+                    <button type="button" class="wiz-opt" data-val="suv">Geniş SUV / Crossover</button>
+                    <button type="button" class="wiz-opt" data-val="sport">Hızlı &amp; GT Sport</button>
+                </div>
+            </div>
+
+            <!-- Soru 3: Öncelik -->
+            <div class="wizard-step">
+                <span class="wizard-step-label">3. En Önemli Önceliğin?</span>
+                <div class="wizard-options" data-group="priority">
+                    <button type="button" class="wiz-opt is-active" data-val="fuel">En Az Yakıt</button>
+                    <button type="button" class="wiz-opt" data-val="price">En Uygun Fiyat</button>
+                    <button type="button" class="wiz-opt" data-val="power">En Yüksek Güç</button>
+                    <button type="button" class="wiz-opt" data-val="newest">En Yeni Model</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="wizard-action">
+            <button id="run-wizard-btn" class="btn btn-ai" type="button">✦ Bana Uygun 6 Arabayı Göster</button>
+        </div>
+    </div>
+
+    <div id="wizard-results-wrap" class="wizard-results-wrap hidden">
+        <div class="section-head">
+            <h2>Sana Özel En İyi 6 Eşleşme</h2>
+            <span class="count-pill">En Uyumlu 6 Model</span>
+        </div>
+        <div id="wizard-results-grid" class="catalog-grid"></div>
+    </div>
+</section>
+
+
+<!-- SEKME 4: GARAJIM (Favoriye Eklenen Araçlar) -->
+<section id="view-garage" class="view-panel hidden">
+    <div class="section-head">
+        <h2>♥ Garajım (Favorilerim)</h2>
+        <span id="garage-total-pill" class="count-pill">0 Araç</span>
+    </div>
+    <div id="garage-grid" class="catalog-grid"></div>
+</section>
+
+<!-- Sabit Alt Karşılaştırma Sepeti (Mini Fotoğraflı Cam Çubuk) -->
+<div id="compare-bar" class="compare-bar hidden">
+    <div class="compare-bar-inner">
+        <div id="selected-cars-list" class="selected-chips"></div>
+        <div class="compare-bar-actions">
+            <button id="clear-compare-btn" class="btn btn-ghost" type="button">Temizle</button>
+            <button id="open-compare-btn" class="btn btn-primary" type="button" disabled>
+                Karşılaştır (<span id="selected-count">0</span>/4)
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Araç Hızlı Detay & Kronik Sorunlar Modalı -->
+<div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="modal-overlay" id="detail-modal-overlay"></div>
+    <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-header">
+            <div>
+                <h2 id="detail-modal-title">Araç Detayı</h2>
+                <p id="detail-modal-subtitle" class="modal-subtitle"></p>
+            </div>
+            <button id="close-detail-btn" class="close-btn" type="button" aria-label="Kapat">&times;</button>
+        </div>
+        <div id="detail-modal-body" class="detail-body"></div>
+    </div>
+</div>
+
+<!-- Premium Güç Barlı Karşılaştırma Modalı -->
+<div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <div>
+                <h2 id="modal-title">Karşılaştırma Analizi</h2>
+                <p class="modal-subtitle">Barlar her kriterdeki göreceli üstünlüğü gösterir. Daha uzun bar = daha avantajlı değer.</p>
+            </div>
+            <button id="close-modal-btn" class="close-btn" type="button" aria-label="Kapat">&times;</button>
+        </div>
+        <!-- Dinamik olarak kazanan özeti, araç kartları, güç barları ve kronik sorunlar buraya işlenir -->
+        <div id="compare-arena" class="compare-arena"></div>
+    </div>
+</div>
+
+<!-- AI Destekli (Groq / Gemini) Yeni Araç Ekleme Modalı -->
+<div id="add-car-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="add-car-title">
+    <div class="modal-overlay" id="add-car-overlay"></div>
+    <div class="modal-dialog modal-dialog-md">
+        <div class="modal-header">
+            <div>
+                <h2 id="add-car-title">Yeni Araç Ekle</h2>
+                <p class="modal-subtitle">
+                    Sadece Marka, Model ve Yıl yazıp <strong>tek tıkla sıfır girişle</strong> ekleyebilir veya önizleyip düzenleyebilirsin.
+                </p>
+            </div>
+            <button id="close-add-car-btn" class="close-btn" type="button" aria-label="Kapat">&times;</button>
+        </div>
+
+        <form id="add-car-form" class="add-car-form">
+            <!-- 1. Adım: Sadece Marka, Model, Yıl ve Tek Tıkla AI Ekleme -->
+            <div class="form-section-box">
+                <div class="ai-provider-row">
+                    <span class="section-mini-label" style="margin-bottom:0;">1. Araç Bilgisi</span>
+                    <span id="ai-provider-pill" class="ai-provider-pill">AI Kontrol Ediliyor...</span>
+                </div>
+                <div class="form-grid-3" style="margin-top:10px;">
+                    <div class="form-group">
+                        <label for="add-brand">Marka *</label>
+                        <input type="text" id="add-brand" class="input-field" placeholder="Örn: Mazda" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-model">Model *</label>
+                        <input type="text" id="add-model" class="input-field" placeholder="Örn: CX-30 2.0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-year">Üretim Yılı *</label>
+                        <input type="number" id="add-year" class="input-field" min="1990" max="2030" value="2023" required>
+                    </div>
+                </div>
+                <div class="ai-action-row">
+                    <!-- Sıfır manuel giriş: kullanıcı başka hiçbir alan doldurmadan tek tıkla ekler -->
+                    <button id="ai-quick-add-btn" class="btn btn-ai" type="button">
+                        ⚡ Tek Tıkla AI ile Otomatik Ekle
+                    </button>
+                    <button id="ai-autofill-btn" class="btn btn-secondary" type="button">
+                        ✦ Formu Doldur &amp; Önizle
+                    </button>
+                </div>
+                <p id="ai-status-msg" class="ai-status-msg" style="margin-top:8px;"></p>
+            </div>
+
+            <!-- 2. Adım: Doğrulanmış Fotoğraf Adayları veya Özel URL -->
+            <div class="form-section-box">
+                <label class="section-mini-label">2. Araç Fotoğrafı Seçimi (Yıl &amp; Kasa Doğrulamalı)</label>
+                <div id="add-photo-candidates" class="photo-candidates-grid">
+                    <p class="muted-hint">Önizleme için "Formu Doldur &amp; Önizle" butonuna basın veya doğrudan "Tek Tıkla AI ile Otomatik Ekle" kullanın.</p>
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                    <label for="add-image-url">Seçili veya Özel Fotoğraf URL'si (Opsiyonel)</label>
+                    <input type="url" id="add-image-url" class="input-field" placeholder="https://... (Boş bırakılırsa en uygun doğrulanmış fotoğraf indirilir)">
+                    <input type="hidden" id="add-gen-code">
+                    <input type="hidden" id="add-img-query">
+                </div>
+            </div>
+
+            <!-- 3. Adım: Teknik Veriler ve KKTC Bütçesi (Mantık Kalkanı Korumalı) -->
+            <div class="form-section-box">
+                <label class="section-mini-label">3. Teknik Özellikler &amp; KKTC Bütçe (Otomatik Mantık Kontrollü)</label>
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label for="add-trim">Versiyon Tipi</label>
+                        <select id="add-trim" class="input-field">
+                            <option value="Normal">Normal</option>
+                            <option value="Hybrid">Hybrid</option>
+                            <option value="GT / Sport">GT / Sport</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-hp">Motor Gücü (HP) *</label>
+                        <input type="number" id="add-hp" class="input-field" min="45" max="1500" placeholder="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-speed">Maks. Hız (km/s) *</label>
+                        <input type="number" id="add-speed" class="input-field" min="120" max="420" placeholder="210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-z100">0-100 km/s (sn) *</label>
+                        <input type="number" step="0.1" id="add-z100" class="input-field" min="1.8" max="25" placeholder="8.9" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-fuel">Yakıt (L / 100 km) *</label>
+                        <input type="number" step="0.1" id="add-fuel" class="input-field" min="1.0" max="28" placeholder="5.8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="add-price">KKTC Bütçe (£ Sterlin) *</label>
+                        <input type="number" id="add-price" class="input-field" min="2000" max="450000" placeholder="16500" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Adım: Bilinen Kronik Sorunlar -->
+            <div class="form-section-box">
+                <div class="issues-form-head">
+                    <label class="section-mini-label">4. Bilinen Kronik Sorunlar</label>
+                    <button id="add-issue-row-btn" class="btn btn-secondary btn-xs" type="button">+ Sorun Satırı Ekle</button>
+                </div>
+                <div id="add-issues-list" class="issues-form-list"></div>
+            </div>
+
+            <div class="form-footer-actions">
+                <button id="cancel-add-car-btn" class="btn btn-ghost" type="button">Vazgeç</button>
+                <button id="submit-add-car-btn" class="btn btn-primary" type="submit">Manuel Kaydı Onaya Gönder</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Yönetici (Admin) Onay Kuyruğu & Hata Bildirim Paneli Modalı -->
+<div id="admin-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="modal-overlay" id="admin-modal-overlay"></div>
+    <div class="modal-dialog modal-dialog-md">
+        <div class="modal-header">
+            <div>
+                <h2 id="admin-modal-title">Yönetici Onay &amp; Moderasyon Paneli</h2>
+                <p class="modal-subtitle">Topluluk tarafından eklenen araçları onaylayın ve hata/fiyat bildirimlerini yönetin.</p>
+            </div>
+            <button id="close-admin-btn" class="close-btn" type="button" aria-label="Kapat">&times;</button>
+        </div>
+
+        <!-- Yönetici Giriş Ekranı -->
+        <div id="admin-login-box" class="form-section-box">
+            <label for="admin-token-input" class="section-mini-label">Yönetici Erişim Anahtarı (ADMIN_TOKEN)</label>
+            <div class="custom-url-row">
+                <input type="password" id="admin-token-input" class="input-field" placeholder=".env içindeki ADMIN_TOKEN değerini girin">
+                <button id="admin-login-btn" class="btn btn-primary" type="button">Giriş Yap</button>
+            </div>
+            <p id="admin-login-error" class="ai-status-msg" style="margin-top:8px;"></p>
+        </div>
+
+        <!-- Yönetici İçerik Ekranı -->
+        <div id="admin-dashboard-box" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+            <!-- Admin Alt Sekmeleri: Onay Kuyruğu / Ctrl+V Kasa Fotoğraf Stüdyosu -->
+            <div class="admin-tabs-bar">
+                <button type="button" class="mode-tab is-active admin-tab-btn" data-admin-tab="queue">
+                    Onay &amp; Bildirimler
+                </button>
+                <button type="button" class="mode-tab admin-tab-btn" data-admin-tab="studio">
+                    📷 Kasa Fotoğraf Stüdyosu (Ctrl+V)
+                </button>
+            </div>
+
+            <!-- SEKME A: Onay & Bildirimler -->
+            <div id="admin-tab-queue" style="display:flex; flex-direction:column; gap:14px;">
+            <div class="admin-stats-row">
+                <div class="spec-chip"><span>Yayında</span><strong id="adm-stat-approved">0</strong></div>
+                <div class="spec-chip"><span>Onay Bekleyen</span><strong id="adm-stat-pending">0</strong></div>
+                <div class="spec-chip"><span>Açık Bildirim</span><strong id="adm-stat-reports">0</strong></div>
+            </div>
+
+            <div class="form-section-box">
+                <div class="issues-form-head">
+                    <span class="section-mini-label">Onay Bekleyen Araçlar</span>
+                    <button id="admin-refresh-btn" class="btn btn-secondary btn-xs" type="button">Yenile</button>
+                </div>
+                <div id="admin-pending-list" class="admin-list"></div>
+            </div>
+
+            <div class="form-section-box">
+                <span class="section-mini-label">Açık Hata &amp; Fiyat Bildirimleri</span>
+                <div id="admin-reports-list" class="admin-list"></div>
+            </div>
+
+            </div>
+
+            <!-- SEKME B: Kasa Fotoğraf Stüdyosu (Ctrl+V Yapıştır & Sürükle-Bırak) -->
+            <div id="admin-tab-studio" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+                <div class="studio-hint-banner">
+                    <strong id="studio-selected-label">Bir kasa kartına tıklayın, ardından kopyaladığınız araç fotoğrafını Ctrl + V ile yapıştırın (veya sürükleyip bırakın).</strong>
+                    <span id="studio-status-text" class="muted-hint">Tüm görseller otomatik 800×450 WebP yapılır ve o kasanın tüm yılları anında güncellenir.</span>
+                </div>
+                <div class="studio-toolbar">
+                    <input type="text" id="studio-search-input" class="input-field" placeholder="Marka, model veya kasa ara (örn: Swift, G20)...">
+                    <button type="button" id="studio-only-missing-btn" class="btn btn-secondary btn-sm">Sadece Eksikler</button>
+                    <span id="studio-stats-pill" class="count-pill">0 Kasa</span>
+                </div>
+                <div id="studio-grid" class="studio-grid"></div>
+            </div>
+
+            <div class="form-footer-actions">
+                <button id="admin-logout-btn" class="btn btn-ghost btn-sm" type="button">Çıkış Yap</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

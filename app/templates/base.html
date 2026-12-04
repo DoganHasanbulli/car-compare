@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <!-- Temel karakter seti ve mobil uyumluluk ayarları -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OtoKıyas KKTC — Araç Karşılaştırma{% endblock %}</title>
+    <!-- Modern tipografi (İnternet yoksa sistem fontlarına sorunsuz düşer) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Ana stil dosyası -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Cam efektli (Glassmorphism) üst gezinme çubuğu -->
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="/" class="logo">
+                <span class="logo-mark">OK</span>
+                <span class="logo-text">Oto<strong>Kıyas</strong></span>
+                <span class="region-tag">KKTC</span>
+            </a>
+
+            <div class="navbar-right">
+                <span class="tagline">Normal &bull; Hybrid &bull; GT / Sport Kataloğu</span>
+                <!-- AI destekli yeni araç ekleme modal butonu -->
+                <button id="open-add-car-btn" class="btn btn-primary btn-sm" type="button">+ Araç Ekle</button>
+                <!-- Açık / Koyu tema geçiş butonu -->
+                <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="Temayı Değiştir" title="Açık / Koyu Tema">
+                    <span id="theme-icon">☾</span>
+                </button>
+            </div>
+        </div>
+            <!-- Sayfa kaydırma ilerleme çubuğu (Navbar altında ince gradyan çizgi) -->
+        <div class="scroll-progress-track" aria-hidden="true">
+            <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+        </div>
+    </header>
+
+    <!-- Sayfa ana içerik alanı -->
+    <main class="container main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Alt bilgi ve sade Yönetici Onay Paneli bağlantısı -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>OtoKıyas KKTC &copy; 2026 &mdash; Fiyatlar ortalama KKTC ikinci el piyasa değerleridir (£ Sterlin).</p>
+            <button id="open-admin-btn" class="footer-admin-link" type="button">Yönetim Paneli</button>
+        </div>
+    </footer>
+
+    <!-- Modüler JavaScript dosyaları (SoC: API, Karşılaştırma, Araç Ekleme, Admin, Katalog) -->
+    <script src="{{ url_for('static', filename='js/security.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/add-car.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+    <!-- Dairesel ilerleme halkalı yüzen 'Yukarı Çık' butonu -->
+    <button id="scroll-top-btn" class="scroll-top-btn" type="button" aria-label="Yukarı Çık" title="Yukarı Çık">
+        <svg class="scroll-ring-svg" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="scroll-ring-bg" cx="22" cy="22" r="19"></circle>
+            <circle id="scroll-ring-fill" class="scroll-ring-fill" cx="22" cy="22" r="19"></circle>
+        </svg>
+        <span class="scroll-top-arrow">&uarr;</span>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/ui-scroll.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/catalog.js') }}"></script>
+</body>
+</html>
